@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hemant Agarbatti Bhandar — Official Store Portal</title>
+  <title>Hemant Agarbatti Bhandar — Official Store & Billing Portal</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Font: Inter -->
@@ -20,10 +20,12 @@
 
   <style>
     :root {
-      --navy: #102b52;
+      --navy: #0f294a;
+      --navy-hover: #173b69;
       --royal: #1d4f91;
-      --bg: #f4f7fb;
-      --text: #152238;
+      --saffron: #d97706;
+      --bg: #f3f6fa;
+      --text: #132238;
     }
     * { box-sizing: border-box; }
     body {
@@ -35,13 +37,13 @@
     }
     .hidden { display: none !important; }
 
-    /* Clean Official Inputs & Buttons */
+    /* Official Inputs & Buttons */
     .portal-input {
       width: 100%;
       border: 1.5px solid #d5dfec;
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 15px;
+      padding: 11px 14px;
+      font-size: 14.5px;
       color: var(--text);
       background: #ffffff;
       outline: none;
@@ -56,8 +58,8 @@
       color: #ffffff;
       font-weight: 700;
       border-radius: 12px;
-      padding: 13px 18px;
-      font-size: 14.5px;
+      padding: 12px 18px;
+      font-size: 14px;
       border: none;
       cursor: pointer;
       transition: background 0.15s, transform 0.12s;
@@ -67,11 +69,11 @@
       gap: 8px;
     }
     .btn-navy:hover:not(:disabled) {
-      background: #173c70;
+      background: var(--navy-hover);
       transform: translateY(-1px);
     }
     .btn-navy:disabled {
-      opacity: 0.5;
+      opacity: 0.48;
       cursor: not-allowed;
     }
     .btn-outline {
@@ -79,8 +81,8 @@
       color: var(--navy);
       font-weight: 700;
       border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
+      padding: 10px 15px;
+      font-size: 13.5px;
       border: 1.5px solid #cbd7e6;
       cursor: pointer;
       transition: all 0.15s;
@@ -102,8 +104,8 @@
       color: #ffffff;
       font-weight: 700;
       border-radius: 12px;
-      padding: 13px 18px;
-      font-size: 14.5px;
+      padding: 12px 18px;
+      font-size: 14px;
       border: none;
       cursor: pointer;
       transition: background 0.15s, transform 0.12s;
@@ -122,10 +124,10 @@
       cursor: not-allowed;
     }
 
-    /* 3-Option Navigation Cards */
+    /* Main 3-Option Navigation Cards */
     .nav-card {
       background: #ffffff;
-      border: 1.5px solid #e2e9f3;
+      border: 1.5px solid #e1e8f2;
       border-radius: 16px;
       padding: 14px 10px;
       display: flex;
@@ -136,32 +138,59 @@
       text-align: center;
       cursor: pointer;
       transition: all 0.16s ease;
-      box-shadow: 0 2px 8px rgba(16, 43, 82, 0.03);
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.03);
       user-select: none;
     }
     .nav-card:hover {
-      border-color: #b7c9e2;
+      border-color: #b5c7e0;
       transform: translateY(-1px);
     }
     .nav-card.active {
       background: var(--navy);
       border-color: var(--navy);
       color: #ffffff;
-      box-shadow: 0 10px 24px rgba(16, 43, 82, 0.18);
+      box-shadow: 0 10px 24px rgba(15, 41, 74, 0.18);
     }
     .nav-card .icon-wrap {
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: #f0f4fa;
+      background: #eff4fb;
       color: var(--navy);
       display: grid;
       place-items: center;
       transition: all 0.16s ease;
     }
     .nav-card.active .icon-wrap {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fbbf24;
+    }
+
+    /* Sub-mode Pills inside Create Bill */
+    .bill-mode-btn {
+      background: #f8fafd;
+      border: 1.5px solid #dce5f1;
+      color: #334155;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .bill-mode-btn:hover {
+      border-color: #9fb4d1;
+      background: #f0f5fc;
+    }
+    .bill-mode-btn.active {
+      background: #eef4fc;
+      border-color: var(--navy);
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.08);
     }
 
     /* Camera Scanner Laser Overlay */
@@ -199,7 +228,7 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      width: min(92vw, 380px);
+      width: min(92vw, 390px);
       pointer-events: none;
     }
     .toast-item {
@@ -209,8 +238,9 @@
       border-radius: 999px;
       font-size: 13.5px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(16, 43, 82, 0.25);
+      box-shadow: 0 10px 25px rgba(15, 41, 74, 0.28);
       text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
   </style>
 </head>
@@ -220,86 +250,94 @@
   <div id="toastBox"></div>
 
   <!-- =========================================================
-       1. OFFICIAL ADMIN PORTAL LOGIN SCREEN
+       1. OFFICIAL CORPORATE LOGIN SCREEN
        ========================================================= -->
-  <main id="loginScreen" class="min-h-screen flex flex-col justify-between bg-[#f4f7fb]">
-    <!-- Top Official Strip -->
-    <div class="w-full bg-white border-b border-[#e4eaf2] px-5 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-[#102b52] text-white font-extrabold flex items-center justify-center text-sm">H</div>
-        <span class="font-bold text-[#102b52] text-sm sm:text-base">Hemant Agarbatti Bhandar</span>
+  <main id="loginScreen" class="min-h-screen flex flex-col justify-between bg-[#f3f6fa]">
+    <!-- Top Official Header Bar -->
+    <div class="w-full bg-white border-b border-[#e2e8f0] px-5 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#0f294a] text-amber-400 font-extrabold flex items-center justify-center text-base shadow-xs">H</div>
+        <div>
+          <span class="font-extrabold text-[#0f294a] text-sm sm:text-base block leading-tight">Hemant Agarbatti Bhandar</span>
+          <span class="text-[11px] text-slate-500 hidden sm:block">Official Store & Billing System</span>
+        </div>
       </div>
-      <span id="loginStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-        Demo Mode • Firebase Ready
+      <span id="loginStatusBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+        Local Demo Mode • Firebase Ready
       </span>
     </div>
 
     <!-- Centered Login Card -->
     <div class="flex-1 flex items-center justify-center p-4">
-      <div class="w-full max-w-[410px] bg-white border border-[#e2e8f0] rounded-2xl shadow-[0_18px_45px_rgba(16,43,82,0.07)] p-7 sm:p-8">
-        <div class="flex items-center gap-3.5 mb-6">
-          <div class="w-12 h-12 rounded-2xl bg-[#102b52] text-white flex items-center justify-center shadow-xs">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-xl font-extrabold text-[#102b52] leading-tight">Admin Portal Login</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Hemant Agarbatti Bhandar</p>
-          </div>
-        </div>
+      <div class="w-full max-w-[420px] bg-white border border-[#dfe6f0] rounded-2xl shadow-[0_20px_50px_rgba(15,41,74,0.08)] overflow-hidden">
+        <!-- Subtle Top Brand Accent Line -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-[#0f294a] via-[#1d4f91] to-[#d97706]"></div>
 
-        <form id="loginForm" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              Admin ID or Email
-            </label>
-            <input id="loginIdInput" type="text" class="portal-input" placeholder="admin ya admin@hemantagarbatti.in" autocomplete="username" required />
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
-                Password
-              </label>
-              <button type="button" id="togglePassBtn" class="text-xs font-semibold text-[#1d4f91] hover:underline">
-                Show
-              </button>
+        <div class="p-7 sm:p-8">
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-[#0f294a] text-amber-400 flex items-center justify-center shadow-xs shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
             </div>
-            <input id="loginPasswordInput" type="password" class="portal-input" placeholder="Enter password" autocomplete="current-password" required />
+            <div>
+              <h1 class="text-xl font-extrabold text-[#0f294a] leading-tight">Admin Portal Login</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Hemant Agarbatti Bhandar • Authorized Access</p>
+            </div>
           </div>
 
-          <button type="submit" id="loginSubmitBtn" class="btn-navy w-full py-3.5 text-sm">
-            Login to Store
-          </button>
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Admin ID or Email
+              </label>
+              <input id="loginIdInput" type="text" class="portal-input" placeholder="admin ya admin@hemantagarbatti.in" autocomplete="username" required />
+            </div>
 
-          <button type="button" id="quickDemoBtn" class="btn-outline w-full py-2.5 text-xs">
-            Quick Demo Login (admin / admin123)
-          </button>
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Password
+                </label>
+                <button type="button" id="togglePassBtn" class="text-xs font-semibold text-[#1d4f91] hover:underline">
+                  Show
+                </button>
+              </div>
+              <input id="loginPasswordInput" type="password" class="portal-input" placeholder="Enter password" autocomplete="current-password" required />
+            </div>
 
-          <p id="loginErrorMsg" class="text-xs font-semibold text-red-600 min-h-[16px] text-center"></p>
-        </form>
+            <button type="submit" id="loginSubmitBtn" class="btn-navy w-full py-3.5 text-sm">
+              Sign In to Store Portal
+            </button>
+
+            <button type="button" id="quickDemoBtn" class="btn-outline w-full py-2.5 text-xs">
+              Demo Admin Login (admin / admin123)
+            </button>
+
+            <p id="loginErrorMsg" class="text-xs font-semibold text-red-600 min-h-[16px] text-center"></p>
+          </form>
+        </div>
       </div>
     </div>
 
     <footer class="text-center py-4 text-xs text-slate-400">
-      Hemant Agarbatti Bhandar &bull; Barcode Billing System
+      Hemant Agarbatti Bhandar &bull; Official Retail POS &amp; Inventory Portal
     </footer>
   </main>
 
 
   <!-- =========================================================
-       2. MAIN APP SCREEN (ONLY 3 OPTIONS: ADD ITEMS, CREATE BILL, DAILY SALES)
+       2. MAIN APP SCREEN (ONLY 3 CORE TABS)
        ========================================================= -->
   <div id="appScreen" class="hidden min-h-screen flex flex-col">
 
-    <!-- Clean White Top Header -->
-    <header class="sticky top-0 z-30 bg-white border-b border-[#e4eaf2] px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-[#102b52] text-white font-extrabold flex items-center justify-center text-base">H</div>
+    <!-- Clean Official Top Header -->
+    <header class="sticky top-0 z-30 bg-white border-b border-[#e2e8f0] px-4 sm:px-6 h-16 flex items-center justify-between shadow-[0_1px_3px_rgba(15,41,74,0.03)]">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#0f294a] text-amber-400 font-extrabold flex items-center justify-center text-base">H</div>
         <div>
-          <div class="font-extrabold text-[#102b52] text-sm sm:text-base leading-tight">Hemant Agarbatti Bhandar</div>
-          <div id="headerSubStatus" class="text-[11px] font-semibold text-amber-700">Demo Mode • Ready for Firebase</div>
+          <div class="font-extrabold text-[#0f294a] text-sm sm:text-base leading-tight">Hemant Agarbatti Bhandar</div>
+          <div id="headerSubStatus" class="text-[11px] font-semibold text-amber-700">Local Demo Mode • Firebase Ready</div>
         </div>
       </div>
 
@@ -309,9 +347,9 @@
     </header>
 
     <!-- Main Focused Container -->
-    <main class="flex-1 w-full max-w-[820px] mx-auto px-4 py-5 space-y-5">
+    <main class="flex-1 w-full max-w-[860px] mx-auto px-4 py-5 space-y-5">
 
-      <!-- ONLY 3 OPTIONS NAVIGATION -->
+      <!-- ONLY 3 CORE TABS -->
       <nav class="grid grid-cols-3 gap-2.5 sm:gap-4" aria-label="Main Store Options">
         <button type="button" class="nav-card active" data-tab="addItemsView">
           <div class="icon-wrap">
@@ -343,21 +381,21 @@
 
 
       <!-- =======================================================
-           OPTION 1: ADD ITEMS (SCAN BARCODE + NAME + PRICE -> SAVE)
+           TAB 1: ADD ITEMS (WITH OPTIONAL BARCODE)
            ======================================================= -->
       <section id="addItemsView" class="space-y-4">
-        <div class="bg-white border border-[#e4eaf2] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="bg-white border border-[#e1e8f2] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#102b52]">Add Product Item</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Mobile camera se product ka barcode scan karke Name aur Price save karein</p>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0f294a]">Add Product Item</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Barcode scan karein ya bina barcode ke loose saman bhi seedha save karein</p>
             </div>
             <button type="button" id="scanAddItemBtn" class="btn-navy shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span>Scan Barcode with Camera</span>
+              <span>Scan Barcode</span>
             </button>
           </div>
 
@@ -370,45 +408,55 @@
             <p class="text-center text-xs text-slate-500 mt-2">Product ke barcode ko red line ke saamne rakhein</p>
           </div>
 
-          <!-- Product Form -->
+          <!-- Product Form (Barcode Optional) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="sm:col-span-2">
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Barcode Number *</label>
-              <input id="itemBarcodeInput" type="text" class="portal-input font-mono font-semibold" placeholder="Camera se scan karein ya barcode likhein" />
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Barcode Number <span class="text-amber-700 font-semibold normal-case">(Optional — khali chhod sakte hain)</span>
+                </label>
+              </div>
+              <input id="itemBarcodeInput" type="text" class="portal-input font-mono font-semibold" placeholder="Scan karein, likhein, ya bina barcode ke liye khali chhodein" />
             </div>
 
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Product Name *</label>
-              <input id="itemNameInput" type="text" class="portal-input" placeholder="e.g. Mogra Agarbatti 100g" />
+              <input id="itemNameInput" type="text" class="portal-input" placeholder="e.g. Mogra Agarbatti ya Khula Loban" />
             </div>
 
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Price (₹) *</label>
-              <input id="itemPriceInput" type="number" min="0" step="0.01" class="portal-input" placeholder="e.g. 60" />
+              <input id="itemPriceInput" type="number" min="0" step="0.01" class="portal-input" placeholder="e.g. 50" />
             </div>
           </div>
 
           <button type="button" id="saveItemBtn" class="btn-navy w-full py-3.5">
-            Save Item to Database
+            Save Product to Database
           </button>
 
           <p id="addItemMsg" class="text-xs font-semibold text-center min-h-[18px]"></p>
         </div>
 
-        <!-- Saved Items Verification List -->
-        <div class="bg-white border border-[#e4eaf2] rounded-2xl p-5 shadow-xs">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-extrabold text-[#102b52]">Saved Products in Database (<span id="savedItemsCount">0</span>)</h3>
-            <span class="text-[11px] text-slate-400">Ready for barcode billing</span>
+        <!-- Searchable Saved Items Directory -->
+        <div class="bg-white border border-[#e1e8f2] rounded-2xl p-5 shadow-xs space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0f294a]">Saved Items Directory (<span id="savedItemsCount">0</span>)</h3>
+              <p class="text-[11px] text-slate-400">Barcoded aur bina barcode wale sabhi saved products</p>
+            </div>
+            <div class="w-full sm:w-64">
+              <input id="directorySearchInput" type="text" class="portal-input !py-2 !text-xs" placeholder="Search saved item ya barcode..." />
+            </div>
           </div>
+
           <div class="overflow-x-auto border border-slate-100 rounded-xl">
-            <table class="w-full text-left border-collapse min-w-[400px]">
+            <table class="w-full text-left border-collapse min-w-[440px]">
               <thead>
                 <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
-                  <th class="py-2.5 px-3.5">Barcode</th>
+                  <th class="py-2.5 px-3.5">Barcode / Tag</th>
                   <th class="py-2.5 px-3.5">Product Name</th>
                   <th class="py-2.5 px-3.5">Price</th>
-                  <th class="py-2.5 px-3.5 text-right">Remove</th>
+                  <th class="py-2.5 px-3.5 text-right">Action</th>
                 </tr>
               </thead>
               <tbody id="savedItemsTableBody" class="text-sm divide-y divide-slate-100"></tbody>
@@ -419,48 +467,117 @@
 
 
       <!-- =======================================================
-           OPTION 2: CREATE BILL (CONTINUOUS SCAN -> BILL -> PDF & WHATSAPP)
+           TAB 2: CREATE BILL (ALL 3 ITEM-ADDING MODES)
            ======================================================= -->
       <section id="createBillView" class="hidden space-y-4">
-        <div class="bg-white border border-[#e4eaf2] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#102b52]">Create Customer Bill</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ek ke baad ek product barcode scan karein, item automatically list mein judta jayega</p>
-            </div>
-            <button type="button" id="scanBillItemBtn" class="btn-navy shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="bg-white border border-[#e1e8f2] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="border-b border-slate-100 pb-3.5">
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0f294a]">Create Customer Bill</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Barcode scan karein, saved list se chunein, ya naya item turant type karke bill mein jodein</p>
+          </div>
+
+          <!-- 3 ITEM-ADDING MODE SWITCHER -->
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="modeScanBtn" class="bill-mode-btn active">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span>Scan Product Barcode</span>
+              <span>1. Scan Barcode</span>
+            </button>
+
+            <button type="button" id="modeSavedListBtn" class="bill-mode-btn">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span>2. Add Saved Item</span>
+            </button>
+
+            <button type="button" id="modeCustomItemBtn" class="bill-mode-btn">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              <span>3. Quick Type Item</span>
             </button>
           </div>
 
-          <!-- Continuous Camera Viewfinder for Billing -->
-          <div id="billScannerWrap" class="hidden max-w-md mx-auto">
-            <div class="scanner-frame">
-              <div class="laser-line"></div>
-              <div id="billScannerBox"></div>
+          <!-- MODE 1 PANEL: CAMERA SCANNER & BARCODE INPUT -->
+          <div id="panelScanMode" class="bg-[#f8fafd] border border-[#e3ebf5] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button type="button" id="scanBillItemBtn" class="btn-navy shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Open Camera Scanner</span>
+              </button>
+              <div class="flex flex-1 gap-2">
+                <input id="billBarcodeInput" type="text" class="portal-input font-mono" placeholder="Ya barcode number type karein..." />
+                <button type="button" id="manualAddBillBtn" class="btn-outline px-5 shrink-0">Add</button>
+              </div>
             </div>
-            <p class="text-center text-xs font-semibold text-emerald-700 mt-2">
-              Continuous Scan Active — Ek ke baad ek barcode camera ke saamne laayein
-            </p>
+
+            <!-- Live Camera Viewfinder -->
+            <div id="billScannerWrap" class="hidden max-w-md mx-auto pt-1">
+              <div class="scanner-frame">
+                <div class="laser-line"></div>
+                <div id="billScannerBox"></div>
+              </div>
+              <p class="text-center text-xs font-semibold text-emerald-700 mt-2">
+                Continuous Scan Active — Ek ke baad ek barcode camera ke saamne laayein
+              </p>
+            </div>
           </div>
 
-          <!-- Manual Barcode Entry + Quick Demo Tap Chips -->
-          <div class="flex gap-2">
-            <input id="billBarcodeInput" type="text" class="portal-input font-mono" placeholder="Ya barcode number enter karein..." />
-            <button type="button" id="manualAddBillBtn" class="btn-navy px-6 shrink-0">Add</button>
+          <!-- MODE 2 PANEL: SEARCHABLE SAVED ITEMS LIST (FOR ITEMS WITHOUT BARCODE) -->
+          <div id="panelSavedListMode" class="hidden bg-[#f8fafd] border border-[#e3ebf5] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <input id="billSavedSearchInput" type="text" class="portal-input !pl-9" placeholder="Saved product ka naam ya barcode search karein..." />
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" id="filterAllSavedBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#0f294a] text-white">All Items</button>
+                <button type="button" id="filterNoBarcodeBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600">No Barcode Only</button>
+              </div>
+            </div>
+
+            <div id="billSavedResultsList" class="max-h-60 overflow-y-auto divide-y divide-slate-100 bg-white border border-slate-200 rounded-xl"></div>
           </div>
 
-          <div id="quickTestChips" class="flex flex-wrap items-center gap-1.5"></div>
+          <!-- MODE 3 PANEL: QUICK TYPE CUSTOM ITEM (NOT IN DATABASE) -->
+          <div id="panelCustomItemMode" class="hidden bg-[#f8fafd] border border-[#e3ebf5] rounded-2xl p-4 space-y-3">
+            <div class="text-xs font-bold text-[#0f294a]">Jo saman database mein nahi hai, uska naam aur rate turant likh kar bill mein jodein:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-6">
+                <input id="customItemNameInput" type="text" class="portal-input" placeholder="Item ka naam (e.g. Khula Kapoor)" />
+              </div>
+              <div class="sm:col-span-3">
+                <input id="customItemPriceInput" type="number" min="0" step="0.01" class="portal-input" placeholder="Price (₹)" />
+              </div>
+              <div class="sm:col-span-3">
+                <input id="customItemQtyInput" type="number" min="1" value="1" class="portal-input" placeholder="Qty" />
+              </div>
+            </div>
 
-          <!-- Live Bill Items Table -->
-          <div class="overflow-x-auto border border-[#e6ecf4] rounded-xl">
-            <table class="w-full text-left border-collapse min-w-[440px]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+                <input id="alsoSaveCustomCheck" type="checkbox" class="w-4 h-4 rounded accent-[#0f294a]" />
+                <span>Is item ko future ke liye database mein bhi save karein</span>
+              </label>
+              <button type="button" id="addCustomItemToBillBtn" class="btn-navy !py-2.5 !px-5">
+                + Add Custom Item to Bill
+              </button>
+            </div>
+          </div>
+
+          <!-- LIVE BILL ITEMS TABLE -->
+          <div class="overflow-x-auto border border-[#e2e9f3] rounded-xl">
+            <table class="w-full text-left border-collapse min-w-[460px]">
               <thead>
-                <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-[#e6ecf4]">
+                <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-[#e2e9f3]">
                   <th class="py-3 px-3.5">Product</th>
                   <th class="py-3 px-3">Price</th>
                   <th class="py-3 px-3">Qty</th>
@@ -469,13 +586,13 @@
                 </tr>
               </thead>
               <tbody id="billCartTableBody" class="text-sm divide-y divide-slate-100">
-                <tr><td colspan="5" class="py-8 text-center text-slate-400">Abhi bill list khali hai. Barcode scan karke item add karein.</td></tr>
+                <tr><td colspan="5" class="py-8 text-center text-slate-400">Abhi bill list khali hai. Upar diye 3 options se items add karein.</td></tr>
               </tbody>
             </table>
           </div>
 
           <!-- Customer Details for Direct WhatsApp & PDF -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Customer Name (Optional)</label>
               <input id="custNameInput" type="text" class="portal-input" placeholder="Customer ka naam" />
@@ -487,10 +604,13 @@
           </div>
 
           <!-- Total & PDF / WhatsApp Action Buttons -->
-          <div class="bg-[#f6f9fd] border border-[#e2eaf5] rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="bg-[#f5f8fd] border border-[#dfe7f3] rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-slate-600">Total Bill Amount</span>
-              <span id="billGrandTotal" class="text-3xl font-extrabold text-[#102b52]">₹0.00</span>
+              <div>
+                <span class="text-sm font-bold text-slate-600 block">Grand Total</span>
+                <span id="billItemCountText" class="text-xs text-slate-400">0 items in bill</span>
+              </div>
+              <span id="billGrandTotal" class="text-3xl font-extrabold text-[#0f294a]">₹0.00</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -498,7 +618,7 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
-                <span>Generate Bill & Download PDF</span>
+                <span>Generate Bill &amp; Download PDF</span>
               </button>
 
               <button type="button" id="sendWhatsappBillBtn" class="btn-whatsapp w-full py-3.5" disabled>
@@ -516,24 +636,24 @@
 
 
       <!-- =======================================================
-           OPTION 3: DAILY SALES
+           TAB 3: DAILY SALES
            ======================================================= -->
       <section id="dailySalesView" class="hidden space-y-4">
-        <!-- Bold Navy Total Sales Banner -->
-        <div class="bg-[#102b52] text-white rounded-2xl p-6 shadow-md flex items-center justify-between">
+        <!-- Official Navy & Gold Summary Banner -->
+        <div class="bg-gradient-to-r from-[#0f294a] to-[#173b69] text-white rounded-2xl p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Today's Total Sales</div>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">Today's Total Sales</div>
             <div id="dailySalesTotalAmount" class="text-3xl sm:text-4xl font-extrabold mt-1">₹0.00</div>
             <div id="dailySalesBillCount" class="text-xs text-blue-200 mt-1.5">0 bills generated today</div>
           </div>
-          <button type="button" id="refreshDailySalesBtn" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
-            Refresh
+          <button type="button" id="refreshDailySalesBtn" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition self-start sm:self-center">
+            Refresh Sales
           </button>
         </div>
 
         <!-- Today's Bills Table -->
-        <div class="bg-white border border-[#e4eaf2] rounded-2xl p-5 shadow-xs">
-          <h3 class="text-sm font-extrabold text-[#102b52] mb-3">Aaj ke Bills (Today's Bill List)</h3>
+        <div class="bg-white border border-[#e1e8f2] rounded-2xl p-5 shadow-xs">
+          <h3 class="text-sm font-extrabold text-[#0f294a] mb-3">Aaj ke Bills (Today's Bill List)</h3>
           <div class="overflow-x-auto border border-slate-100 rounded-xl">
             <table class="w-full text-left border-collapse min-w-[480px]">
               <thead>
@@ -542,7 +662,7 @@
                   <th class="py-3 px-3.5">Time</th>
                   <th class="py-3 px-3.5">Customer</th>
                   <th class="py-3 px-3.5">Total</th>
-                  <th class="py-3 px-3.5 text-right">Share / PDF</th>
+                  <th class="py-3 px-3.5 text-right">PDF / WhatsApp</th>
                 </tr>
               </thead>
               <tbody id="dailySalesTableBody" class="text-sm divide-y divide-slate-100">
@@ -558,13 +678,13 @@
 
 
   <!-- =========================================================
-       3. COMPLETE JAVASCRIPT (CAMERA SCANNER + PDF + WHATSAPP + FIREBASE READY)
+       3. COMPLETE JAVASCRIPT (OPTIONAL BARCODE + 3-MODE BILLING + FIREBASE READY)
        ========================================================= -->
   <script>
     /**
      * =====================================================================
-     * FIREBASE CONFIG (Jab aap kahenge, yahan Firebase keys paste karenge)
-     * Abhi "YOUR_API_KEY" hone par app Smart Demo Mode mein chalegi.
+     * FIREBASE CONFIG (Jab aap Firebase keys denge, yahan paste karenge)
+     * Abhi "YOUR_API_KEY" hone par app Local Demo Mode mein chalegi.
      * =====================================================================
      */
     const FIREBASE_CONFIG = {
@@ -589,25 +709,29 @@
 
     // Local Storage Keys (Pre-Firebase Demo Storage)
     const KEYS = {
-      USER: "hab_v3_user",
-      PRODUCTS: "hab_v3_products",
-      BILLS: "hab_v3_bills"
+      USER: "hab_v4_user",
+      PRODUCTS: "hab_v4_products",
+      BILLS: "hab_v4_bills"
     };
 
-    // Sample starter items so Create Bill works right away in preview
+    // Starter items including BOTH barcoded & non-barcoded items for immediate testing
     const STARTER_ITEMS = [
-      { barcode: "1001", name: "Mogra Agarbatti 100g", price: 60 },
-      { barcode: "1002", name: "Chandan Dhoop Box", price: 45 },
-      { barcode: "1003", name: "Kesar Sambrani Cup", price: 80 }
+      { id: "1001", barcode: "1001", hasBarcode: true, name: "Mogra Premium Agarbatti 100g", price: 50 },
+      { id: "1002", barcode: "1002", hasBarcode: true, name: "Chandan Dhoop Cones", price: 40 },
+      { id: "1003", barcode: "1003", hasBarcode: true, name: "Kesar Guggal Sambrani Cup", price: 85 },
+      { id: "1004", barcode: "1004", hasBarcode: true, name: "Rose Flora Incense Sticks", price: 60 },
+      { id: "NOBC-101", barcode: "", hasBarcode: false, name: "Khula Loban 100g", price: 35 },
+      { id: "NOBC-102", barcode: "", hasBarcode: false, name: "Kapoor (Camphor) Packet", price: 20 },
+      { id: "NOBC-103", barcode: "", hasBarcode: false, name: "Ghee Batti Pack", price: 25 }
     ];
 
     if (!isFirebaseReady && !localStorage.getItem(KEYS.PRODUCTS)) {
       const initMap = {};
-      STARTER_ITEMS.forEach(item => { initMap[item.barcode] = item; });
+      STARTER_ITEMS.forEach(item => { initMap[item.id] = item; });
       localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(initMap));
     }
 
-    // Unified Database Layer (Auto-switches between LocalStorage and Firestore)
+    // Unified Database Layer (Auto-switches between LocalStorage and Cloud Firestore)
     const StoreDB = {
       async getAllProducts() {
         if (!isFirebaseReady) {
@@ -615,36 +739,44 @@
           return Object.values(map);
         }
         const snap = await db.collection("products").get();
-        return snap.docs.map(d => d.data());
+        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
       },
-      async getProduct(barcode) {
+      async findProductByBarcode(code) {
+        const all = await this.getAllProducts();
+        return all.find(p => p.hasBarcode && p.barcode === code) || null;
+      },
+      async saveProduct({ barcode, name, price }) {
+        const cleanBarcode = (barcode || "").trim();
+        const hasBarcode = cleanBarcode.length > 0;
+        const docId = hasBarcode ? cleanBarcode : "NOBC-" + Date.now();
+        const productObj = {
+          id: docId,
+          barcode: cleanBarcode,
+          hasBarcode,
+          name: name.trim(),
+          price: Number(price)
+        };
+
         if (!isFirebaseReady) {
           const map = JSON.parse(localStorage.getItem(KEYS.PRODUCTS) || "{}");
-          return map[barcode] || null;
-        }
-        const doc = await db.collection("products").doc(barcode).get();
-        return doc.exists ? doc.data() : null;
-      },
-      async saveProduct(product) {
-        if (!isFirebaseReady) {
-          const map = JSON.parse(localStorage.getItem(KEYS.PRODUCTS) || "{}");
-          map[product.barcode] = product;
+          map[docId] = productObj;
           localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(map));
-          return;
+          return productObj;
         }
-        await db.collection("products").doc(product.barcode).set({
-          ...product,
+        await db.collection("products").doc(docId).set({
+          ...productObj,
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
+        return productObj;
       },
-      async deleteProduct(barcode) {
+      async deleteProduct(id) {
         if (!isFirebaseReady) {
           const map = JSON.parse(localStorage.getItem(KEYS.PRODUCTS) || "{}");
-          delete map[barcode];
+          delete map[id];
           localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(map));
           return;
         }
-        await db.collection("products").doc(barcode).delete();
+        await db.collection("products").doc(id).delete();
       },
       async saveBill(bill) {
         if (!isFirebaseReady) {
@@ -669,6 +801,7 @@
     };
 
     const $ = id => document.getElementById(id);
+    let allProductsCache = [];
     let billCart = [];
     let lastGeneratedBill = null;
     let todayBillsCache = [];
@@ -676,8 +809,8 @@
     let billScanner = null;
     let lastScanCode = "";
     let lastScanTime = 0;
+    let savedFilterMode = "all"; // 'all' | 'nobarcode'
 
-    // Short Beep Sound on Barcode Scan (No external audio file needed)
     function playBeep() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -722,11 +855,10 @@
       return val.includes("@") ? val : val + ADMIN_EMAIL_DOMAIN;
     }
 
-    // Update status badges if Firebase is connected
     if (isFirebaseReady) {
-      $("loginStatusBadge").textContent = "Firebase Live";
-      $("loginStatusBadge").className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200";
-      $("headerSubStatus").textContent = "Cloud Connected • Live Sync";
+      $("loginStatusBadge").textContent = "Firebase Cloud Connected";
+      $("loginStatusBadge").className = "text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200";
+      $("headerSubStatus").textContent = "Firebase Cloud Connected • Live Sync";
       $("headerSubStatus").className = "text-[11px] font-semibold text-emerald-700";
     }
 
@@ -735,11 +867,11 @@
      * LOGIN & LOGOUT FLOW
      * =====================================================================
      */
-    function openApp() {
+    async function openApp() {
       $("loginScreen").classList.add("hidden");
       $("appScreen").classList.remove("hidden");
-      loadSavedItemsList();
-      loadDailySales();
+      await refreshProductsCache();
+      await loadDailySales();
     }
 
     function closeApp() {
@@ -780,10 +912,10 @@
       if (!isFirebaseReady) {
         if ((rawId.toLowerCase() === "admin" || email === "admin@hemantagarbatti.in") && pass === "admin123") {
           localStorage.setItem(KEYS.USER, email);
-          openApp();
+          await openApp();
           showToast("Login Successful!");
         } else {
-          $("loginErrorMsg").textContent = "Galat ID ya Password. 'Quick Demo Login' button dabayein.";
+          $("loginErrorMsg").textContent = "Galat ID ya Password. 'Demo Admin Login' button dabayein.";
         }
         return;
       }
@@ -813,22 +945,25 @@
      * =====================================================================
      */
     document.querySelectorAll(".nav-card").forEach(btn => {
-      btn.addEventListener("click", () => {
-        stopAllCameras();
+      btn.addEventListener("click", async () => {
+        await stopAllCameras();
         const target = btn.dataset.tab;
         document.querySelectorAll(".nav-card").forEach(c => c.classList.toggle("active", c === btn));
         ["addItemsView", "createBillView", "dailySalesView"].forEach(id => {
           $(id).classList.toggle("hidden", id !== target);
         });
-        if (target === "addItemsView") loadSavedItemsList();
-        if (target === "createBillView") renderQuickChips();
-        if (target === "dailySalesView") loadDailySales();
+        if (target === "addItemsView") await refreshProductsCache();
+        if (target === "createBillView") {
+          await refreshProductsCache();
+          renderBillSavedList();
+        }
+        if (target === "dailySalesView") await loadDailySales();
       });
     });
 
     /**
      * =====================================================================
-     * CAMERA BARCODE SCANNERS (ONE-TIME FOR ADD ITEM, CONTINUOUS FOR BILL)
+     * CAMERA BARCODE SCANNERS
      * =====================================================================
      */
     async function stopAllCameras() {
@@ -842,11 +977,10 @@
       }
       $("addItemScannerWrap").classList.add("hidden");
       $("billScannerWrap").classList.add("hidden");
-      $("scanAddItemBtn").querySelector("span").textContent = "Scan Barcode with Camera";
-      $("scanBillItemBtn").querySelector("span").textContent = "Scan Product Barcode";
+      $("scanAddItemBtn").querySelector("span").textContent = "Scan Barcode";
+      $("scanBillItemBtn").querySelector("span").textContent = "Open Camera Scanner";
     }
 
-    // 1) Camera Scanner for Add Items
     $("scanAddItemBtn").addEventListener("click", async () => {
       if (!$("addItemScannerWrap").classList.contains("hidden")) {
         await stopAllCameras();
@@ -873,11 +1007,10 @@
         );
       } catch (err) {
         await stopAllCameras();
-        showToast("Camera start nahi hua — browser ko camera permission dein ya manual barcode likhein.");
+        showToast("Camera start nahi hua — browser ko camera permission dein ya manual likhein.");
       }
     });
 
-    // 2) Continuous Camera Scanner for Create Bill
     $("scanBillItemBtn").addEventListener("click", async () => {
       if (!$("billScannerWrap").classList.contains("hidden")) {
         await stopAllCameras();
@@ -895,7 +1028,6 @@
           { fps: 12, qrbox: { width: 250, height: 120 } },
           async code => {
             const now = Date.now();
-            // 1.5s cooldown so one product isn't scanned 10 times in a second
             if (code === lastScanCode && now - lastScanTime < 1500) return;
             lastScanCode = code;
             lastScanTime = now;
@@ -906,13 +1038,13 @@
         );
       } catch (err) {
         await stopAllCameras();
-        showToast("Camera start nahi hua — niche diye gaye Quick Scan buttons se test karein.");
+        showToast("Camera start nahi hua — '2. Add Saved Item' ya '3. Quick Type Item' use karein.");
       }
     });
 
     /**
      * =====================================================================
-     * MODULE 1: ADD ITEMS LOGIC
+     * TAB 1: ADD ITEMS (BARCODE OPTIONAL) & DIRECTORY
      * =====================================================================
      */
     $("saveItemBtn").addEventListener("click", async () => {
@@ -921,84 +1053,114 @@
       const price = Number($("itemPriceInput").value);
       $("addItemMsg").textContent = "";
 
-      if (!barcode || !name || !Number.isFinite(price) || price <= 0) {
+      if (!name || !Number.isFinite(price) || price <= 0) {
         $("addItemMsg").className = "text-xs font-semibold text-center text-red-600";
-        $("addItemMsg").textContent = "Kripya Barcode, Product Name aur sahi Price bharein.";
+        $("addItemMsg").textContent = "Kripya Product Name aur sahi Price bharein (Barcode optional hai).";
         return;
       }
 
-      await StoreDB.saveProduct({ barcode, name, price });
+      const saved = await StoreDB.saveProduct({ barcode, name, price });
       $("addItemMsg").className = "text-xs font-semibold text-center text-emerald-700";
-      $("addItemMsg").textContent = `"${name}" (${barcode}) database mein save ho gaya!`;
+      $("addItemMsg").textContent = saved.hasBarcode
+        ? `"${saved.name}" (Barcode: ${saved.barcode}) save ho gaya!`
+        : `"${saved.name}" (No Barcode) database mein save ho gaya!`;
 
       $("itemBarcodeInput").value = "";
       $("itemNameInput").value = "";
       $("itemPriceInput").value = "";
-      await loadSavedItemsList();
+      await refreshProductsCache();
       showToast("Product Saved!");
     });
 
-    async function loadSavedItemsList() {
-      const items = await StoreDB.getAllProducts();
-      $("savedItemsCount").textContent = items.length;
-      $("savedItemsTableBody").innerHTML = items.length
-        ? items.map(p => `
+    $("directorySearchInput").addEventListener("input", renderSavedDirectory);
+
+    async function refreshProductsCache() {
+      allProductsCache = await StoreDB.getAllProducts();
+      renderSavedDirectory();
+    }
+
+    function renderSavedDirectory() {
+      const q = ($("directorySearchInput").value || "").trim().toLowerCase();
+      const filtered = allProductsCache.filter(p =>
+        p.name.toLowerCase().includes(q) || (p.barcode || "").toLowerCase().includes(q)
+      );
+
+      $("savedItemsCount").textContent = allProductsCache.length;
+      $("savedItemsTableBody").innerHTML = filtered.length
+        ? filtered.map(p => `
           <tr>
-            <td class="py-2.5 px-3.5 font-mono text-xs font-bold text-[#102b52]">${escapeHtml(p.barcode)}</td>
-            <td class="py-2.5 px-3.5 font-medium text-slate-800">${escapeHtml(p.name)}</td>
+            <td class="py-2.5 px-3.5">
+              ${p.hasBarcode
+                ? `<span class="font-mono text-xs font-bold bg-slate-100 text-[#0f294a] px-2 py-0.5 rounded-md">${escapeHtml(p.barcode)}</span>`
+                : `<span class="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full">No Barcode</span>`
+              }
+            </td>
+            <td class="py-2.5 px-3.5 font-semibold text-slate-800">${escapeHtml(p.name)}</td>
             <td class="py-2.5 px-3.5 font-bold text-slate-700">${formatMoney(p.price)}</td>
             <td class="py-2.5 px-3.5 text-right">
-              <button type="button" onclick="deleteSavedProduct('${escapeHtml(p.barcode)}')" class="text-xs font-semibold text-red-600 hover:underline">Delete</button>
+              <button type="button" onclick="deleteSavedProduct('${escapeHtml(p.id)}')" class="text-xs font-semibold text-red-600 hover:underline">Delete</button>
             </td>
           </tr>
         `).join("")
-        : `<tr><td colspan="4" class="py-6 text-center text-slate-400 text-xs">Abhi koi product save nahi hai.</td></tr>`;
+        : `<tr><td colspan="4" class="py-6 text-center text-slate-400 text-xs">Koi product nahi mila.</td></tr>`;
     }
 
-    async function deleteSavedProduct(barcode) {
-      await StoreDB.deleteProduct(barcode);
-      await loadSavedItemsList();
-      showToast("Product deleted");
+    async function deleteSavedProduct(id) {
+      await StoreDB.deleteProduct(id);
+      await refreshProductsCache();
+      showToast("Product removed");
     }
 
     /**
      * =====================================================================
-     * MODULE 2: CREATE BILL, PDF DOWNLOAD & WHATSAPP SHARE
+     * TAB 2: CREATE BILL — 3 MODES (SCAN / SAVED LIST / QUICK TYPE CUSTOM)
      * =====================================================================
      */
-    async function renderQuickChips() {
-      const items = await StoreDB.getAllProducts();
-      $("quickTestChips").innerHTML = items.length
-        ? `<span class="text-[11px] font-semibold text-slate-400 mr-1">Quick Tap Scan:</span>` +
-          items.slice(0, 6).map(p => `
-            <button type="button" onclick="addProductToBillByBarcode('${escapeHtml(p.barcode)}')"
-              class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#102b52] border border-slate-200 px-2.5 py-1 rounded-full transition">
-              ${escapeHtml(p.barcode)} • ${escapeHtml(p.name)} (₹${p.price})
-            </button>
-          `).join("")
-        : "";
+    function switchBillMode(mode) {
+      if (mode !== "scan") stopAllCameras();
+
+      $("modeScanBtn").classList.toggle("active", mode === "scan");
+      $("modeSavedListBtn").classList.toggle("active", mode === "saved");
+      $("modeCustomItemBtn").classList.toggle("active", mode === "custom");
+
+      $("panelScanMode").classList.toggle("hidden", mode !== "scan");
+      $("panelSavedListMode").classList.toggle("hidden", mode !== "saved");
+      $("panelCustomItemMode").classList.toggle("hidden", mode !== "custom");
+
+      if (mode === "saved") {
+        renderBillSavedList();
+        $("billSavedSearchInput").focus();
+      } else if (mode === "custom") {
+        $("customItemNameInput").focus();
+      }
     }
 
+    $("modeScanBtn").addEventListener("click", () => switchBillMode("scan"));
+    $("modeSavedListBtn").addEventListener("click", () => switchBillMode("saved"));
+    $("modeCustomItemBtn").addEventListener("click", () => switchBillMode("custom"));
+
+    // --- Mode 1: Scan / Barcode Add ---
     async function addProductToBillByBarcode(barcode) {
       const code = (barcode || "").trim();
       if (!code) return;
       $("billActionMsg").textContent = "";
 
-      const prod = await StoreDB.getProduct(code);
+      const prod = await StoreDB.findProductByBarcode(code);
       if (!prod) {
         $("billActionMsg").className = "text-xs font-semibold text-center text-red-600";
-        $("billActionMsg").textContent = `Barcode "${code}" database mein nahi mila. Pehle Add Items mein save karein.`;
-        showToast("Product not found!");
+        $("billActionMsg").textContent = `Barcode "${code}" database mein nahi mila. '3. Quick Type Item' se turant bill mein dal sakte hain.`;
+        showToast("Barcode not found!");
         return;
       }
 
-      const found = billCart.find(x => x.barcode === prod.barcode);
-      if (found) found.qty += 1;
-      else billCart.push({ barcode: prod.barcode, name: prod.name, price: Number(prod.price), qty: 1 });
-
+      pushItemToCart({
+        key: prod.id,
+        name: prod.name,
+        price: Number(prod.price),
+        qty: 1,
+        sourceTag: "Scanned"
+      });
       $("billBarcodeInput").value = "";
-      renderBillCart();
-      showToast(`+1 ${prod.name} (₹${prod.price})`);
     }
 
     $("manualAddBillBtn").addEventListener("click", () => addProductToBillByBarcode($("billBarcodeInput").value));
@@ -1009,23 +1171,131 @@
       }
     });
 
+    // --- Mode 2: Searchable Saved List (Especially for No-Barcode items) ---
+    $("billSavedSearchInput").addEventListener("input", renderBillSavedList);
+
+    $("filterAllSavedBtn").addEventListener("click", () => {
+      savedFilterMode = "all";
+      $("filterAllSavedBtn").className = "px-3 py-2 rounded-xl text-xs font-bold bg-[#0f294a] text-white";
+      $("filterNoBarcodeBtn").className = "px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600";
+      renderBillSavedList();
+    });
+
+    $("filterNoBarcodeBtn").addEventListener("click", () => {
+      savedFilterMode = "nobarcode";
+      $("filterNoBarcodeBtn").className = "px-3 py-2 rounded-xl text-xs font-bold bg-[#0f294a] text-white";
+      $("filterAllSavedBtn").className = "px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600";
+      renderBillSavedList();
+    });
+
+    function renderBillSavedList() {
+      const q = ($("billSavedSearchInput").value || "").trim().toLowerCase();
+      const filtered = allProductsCache.filter(p => {
+        if (savedFilterMode === "nobarcode" && p.hasBarcode) return false;
+        return p.name.toLowerCase().includes(q) || (p.barcode || "").toLowerCase().includes(q);
+      });
+
+      const box = $("billSavedResultsList");
+      box.innerHTML = filtered.length
+        ? filtered.map(p => `
+          <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-slate-50">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-slate-800 truncate">${escapeHtml(p.name)}</div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-xs font-extrabold text-[#0f294a]">${formatMoney(p.price)}</span>
+                ${p.hasBarcode
+                  ? `<span class="font-mono text-[11px] text-slate-400">#${escapeHtml(p.barcode)}</span>`
+                  : `<span class="text-[10px] font-bold bg-amber-50 text-amber-800 px-1.5 py-0.2 rounded">No Barcode</span>`
+                }
+              </div>
+            </div>
+            <button type="button" onclick="addSavedProductById('${escapeHtml(p.id)}')"
+              class="btn-navy !py-1.5 !px-3.5 !text-xs shrink-0">
+              + Add
+            </button>
+          </div>
+        `).join("")
+        : `<div class="py-6 text-center text-xs text-slate-400">Koi saved item nahi mila. '3. Quick Type Item' se naya item likh kar add karein.</div>`;
+    }
+
+    function addSavedProductById(id) {
+      const prod = allProductsCache.find(p => p.id === id);
+      if (!prod) return;
+      pushItemToCart({
+        key: prod.id,
+        name: prod.name,
+        price: Number(prod.price),
+        qty: 1,
+        sourceTag: prod.hasBarcode ? "Saved" : "No Barcode"
+      });
+    }
+
+    // --- Mode 3: Quick Type Custom Item (Not in database) ---
+    $("addCustomItemToBillBtn").addEventListener("click", async () => {
+      const name = $("customItemNameInput").value.trim();
+      const price = Number($("customItemPriceInput").value);
+      const qty = Math.max(1, parseInt($("customItemQtyInput").value || "1", 10));
+      const alsoSave = $("alsoSaveCustomCheck").checked;
+      $("billActionMsg").textContent = "";
+
+      if (!name || !Number.isFinite(price) || price <= 0) {
+        $("billActionMsg").className = "text-xs font-semibold text-center text-red-600";
+        $("billActionMsg").textContent = "Custom item ka Name aur valid Price likhein.";
+        return;
+      }
+
+      let itemKey = "CUSTOM-" + name.toLowerCase() + "-" + price;
+      if (alsoSave) {
+        const saved = await StoreDB.saveProduct({ barcode: "", name, price });
+        itemKey = saved.id;
+        await refreshProductsCache();
+        renderBillSavedList();
+      }
+
+      pushItemToCart({
+        key: itemKey,
+        name,
+        price,
+        qty,
+        sourceTag: alsoSave ? "Saved" : "Custom"
+      });
+
+      $("customItemNameInput").value = "";
+      $("customItemPriceInput").value = "";
+      $("customItemQtyInput").value = "1";
+      $("alsoSaveCustomCheck").checked = false;
+      $("customItemNameInput").focus();
+    });
+
+    // --- Shared Cart Management ---
+    function pushItemToCart({ key, name, price, qty, sourceTag }) {
+      const existing = billCart.find(x => x.key === key);
+      if (existing) existing.qty += qty;
+      else billCart.push({ key, name, price, qty, sourceTag });
+      renderBillCart();
+      showToast(`+${qty} ${name} (₹${price})`);
+    }
+
     function renderBillCart() {
       const tbody = $("billCartTableBody");
       if (!billCart.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Abhi bill list khali hai. Barcode scan karke item add karein.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Abhi bill list khali hai. Upar diye 3 options se items add karein.</td></tr>`;
       } else {
         tbody.innerHTML = billCart.map((p, idx) => `
           <tr>
-            <td class="py-3 px-3.5 font-semibold text-slate-800">${escapeHtml(p.name)}</td>
+            <td class="py-3 px-3.5">
+              <div class="font-bold text-slate-800">${escapeHtml(p.name)}</div>
+              <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">${escapeHtml(p.sourceTag || "")}</span>
+            </td>
             <td class="py-3 px-3 text-slate-600">₹${p.price.toFixed(2)}</td>
             <td class="py-3 px-3">
-              <div class="inline-flex items-center border border-slate-200 rounded-lg overflow-hidden">
+              <div class="inline-flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white">
                 <button type="button" onclick="changeBillQty(${idx}, -1)" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 font-bold">−</button>
                 <span class="px-3 py-1 font-bold text-xs">${p.qty}</span>
                 <button type="button" onclick="changeBillQty(${idx}, 1)" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 font-bold">+</button>
               </div>
             </td>
-            <td class="py-3 px-3 font-bold text-[#102b52]">₹${(p.price * p.qty).toFixed(2)}</td>
+            <td class="py-3 px-3 font-extrabold text-[#0f294a]">₹${(p.price * p.qty).toFixed(2)}</td>
             <td class="py-3 px-3 text-right">
               <button type="button" onclick="removeBillRow(${idx})" class="text-red-600 font-bold px-2 py-1 hover:bg-red-50 rounded-lg">×</button>
             </td>
@@ -1034,7 +1304,9 @@
       }
 
       const total = billCart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const totalQty = billCart.reduce((sum, item) => sum + item.qty, 0);
       $("billGrandTotal").textContent = formatMoney(total);
+      $("billItemCountText").textContent = `${billCart.length} item(s) • ${totalQty} qty`;
     }
 
     function changeBillQty(idx, delta) {
@@ -1048,10 +1320,11 @@
       renderBillCart();
     }
 
+    // --- Generate PDF & WhatsApp Share ---
     $("generatePdfBillBtn").addEventListener("click", async () => {
       if (!billCart.length) {
         $("billActionMsg").className = "text-xs font-semibold text-center text-red-600";
-        $("billActionMsg").textContent = "Bill banane ke liye pehle product scan ya add karein.";
+        $("billActionMsg").textContent = "Bill banane ke liye pehle kam se kam 1 item add karein.";
         return;
       }
 
@@ -1092,8 +1365,8 @@
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF();
 
-      // Navy Header
-      pdf.setFillColor(16, 43, 82);
+      // Official Royal Navy Header
+      pdf.setFillColor(15, 41, 74);
       pdf.rect(0, 0, 210, 30, "F");
       pdf.setTextColor(255, 255, 255);
       pdf.setFontSize(18);
@@ -1101,7 +1374,7 @@
       pdf.setFontSize(10);
       pdf.text("Official Retail Invoice", 15, 23);
 
-      // Bill Details
+      // Bill & Customer Details
       pdf.setTextColor(25, 35, 55);
       pdf.setFontSize(11);
       pdf.text(`Bill No: ${bill.billId}`, 15, 42);
@@ -1134,7 +1407,7 @@
       pdf.line(15, y, 195, y);
       y += 10;
       pdf.setFontSize(14);
-      pdf.setTextColor(16, 43, 82);
+      pdf.setTextColor(15, 41, 74);
       pdf.text(`Grand Total: Rs. ${Number(bill.total).toFixed(2)}`, 132, y);
 
       pdf.setFontSize(9);
@@ -1156,7 +1429,7 @@
 
     /**
      * =====================================================================
-     * MODULE 3: DAILY SALES
+     * TAB 3: DAILY SALES
      * =====================================================================
      */
     $("refreshDailySalesBtn").addEventListener("click", loadDailySales);
@@ -1172,7 +1445,7 @@
       $("dailySalesTableBody").innerHTML = bills.length
         ? bills.map((b, idx) => `
           <tr>
-            <td class="py-3 px-3.5 font-mono text-xs font-bold text-[#102b52]">${escapeHtml(b.billId)}</td>
+            <td class="py-3 px-3.5 font-mono text-xs font-bold text-[#0f294a]">${escapeHtml(b.billId)}</td>
             <td class="py-3 px-3.5 text-xs text-slate-500">${escapeHtml(b.timeStr || "--")}</td>
             <td class="py-3 px-3.5 text-slate-700">${escapeHtml(b.customerName || "Walk-in")}</td>
             <td class="py-3 px-3.5 font-bold text-slate-900">${formatMoney(b.total)}</td>
@@ -1192,8 +1465,6 @@
     function reshareBill(idx) {
       if (todayBillsCache[idx]) openWhatsAppWithBill(todayBillsCache[idx]);
     }
-
-    renderQuickChips();
   </script>
 </body>
 </html>
