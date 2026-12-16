@@ -124,17 +124,17 @@
       cursor: not-allowed;
     }
 
-    /* Main 3-Option Navigation Cards */
+    /* Main 4-Option Navigation Cards */
     .nav-card {
       background: #ffffff;
       border: 1.5px solid #e1e8f2;
       border-radius: 16px;
-      padding: 14px 10px;
+      padding: 13px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       text-align: center;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -152,9 +152,9 @@
       box-shadow: 0 10px 24px rgba(15, 41, 74, 0.18);
     }
     .nav-card .icon-wrap {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: #eff4fb;
       color: var(--navy);
       display: grid;
@@ -172,8 +172,8 @@
       border: 1.5px solid #dce5f1;
       color: #334155;
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
+      padding: 10px 10px;
+      font-size: 12.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -193,7 +193,7 @@
       box-shadow: 0 2px 6px rgba(15, 41, 74, 0.08);
     }
 
-    /* Camera Scanner Laser Overlay */
+    /* Camera Scanner Laser & Cooldown Overlay */
     .scanner-frame {
       position: relative;
       border-radius: 16px;
@@ -250,7 +250,7 @@
   <div id="toastBox"></div>
 
   <!-- =========================================================
-       1. OFFICIAL CORPORATE LOGIN SCREEN
+       1. OFFICIAL CORPORATE ADMIN LOGIN SCREEN
        ========================================================= -->
   <main id="loginScreen" class="min-h-screen flex flex-col justify-between bg-[#f3f6fa]">
     <!-- Top Official Header Bar -->
@@ -259,7 +259,7 @@
         <div class="w-9 h-9 rounded-xl bg-[#0f294a] text-amber-400 font-extrabold flex items-center justify-center text-base shadow-xs">H</div>
         <div>
           <span class="font-extrabold text-[#0f294a] text-sm sm:text-base block leading-tight">Hemant Agarbatti Bhandar</span>
-          <span class="text-[11px] text-slate-500 hidden sm:block">Official Store & Billing System</span>
+          <span class="text-[11px] text-slate-500 hidden sm:block">Authorized Store &amp; Billing Portal</span>
         </div>
       </div>
       <span id="loginStatusBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
@@ -282,7 +282,7 @@
             </div>
             <div>
               <h1 class="text-xl font-extrabold text-[#0f294a] leading-tight">Admin Portal Login</h1>
-              <p class="text-xs text-slate-500 mt-0.5">Hemant Agarbatti Bhandar • Authorized Access</p>
+              <p class="text-xs text-slate-500 mt-0.5">Authorized Store &amp; Billing Portal</p>
             </div>
           </div>
 
@@ -311,7 +311,7 @@
             </button>
 
             <button type="button" id="quickDemoBtn" class="btn-outline w-full py-2.5 text-xs">
-              Demo Admin Login (admin / admin123)
+              Fill Demo Admin (admin / admin123)
             </button>
 
             <p id="loginErrorMsg" class="text-xs font-semibold text-red-600 min-h-[16px] text-center"></p>
@@ -327,7 +327,7 @@
 
 
   <!-- =========================================================
-       2. MAIN APP SCREEN (ONLY 3 CORE TABS)
+       2. MAIN APP SCREEN (4 CLEAN NAVIGATION TABS)
        ========================================================= -->
   <div id="appScreen" class="hidden min-h-screen flex flex-col">
 
@@ -337,7 +337,7 @@
         <div class="w-9 h-9 rounded-xl bg-[#0f294a] text-amber-400 font-extrabold flex items-center justify-center text-base">H</div>
         <div>
           <div class="font-extrabold text-[#0f294a] text-sm sm:text-base leading-tight">Hemant Agarbatti Bhandar</div>
-          <div id="headerSubStatus" class="text-[11px] font-semibold text-amber-700">Local Demo Mode • Firebase Ready</div>
+          <div id="headerSubStatus" class="text-[11px] font-semibold text-amber-700">Local Demo Mode — Firebase Ready</div>
         </div>
       </div>
 
@@ -347,17 +347,17 @@
     </header>
 
     <!-- Main Focused Container -->
-    <main class="flex-1 w-full max-w-[860px] mx-auto px-4 py-5 space-y-5">
+    <main class="flex-1 w-full max-w-[900px] mx-auto px-4 py-5 space-y-5">
 
-      <!-- ONLY 3 CORE TABS -->
-      <nav class="grid grid-cols-3 gap-2.5 sm:gap-4" aria-label="Main Store Options">
+      <!-- 4 CLEAN NAVIGATION TABS -->
+      <nav class="grid grid-cols-4 gap-2 sm:gap-3.5" aria-label="Main Store Options">
         <button type="button" class="nav-card active" data-tab="addItemsView">
           <div class="icon-wrap">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
           </div>
-          <span class="text-xs sm:text-sm font-bold leading-tight">Add Items</span>
+          <span class="text-[11.5px] sm:text-sm font-bold leading-tight">Add Items</span>
         </button>
 
         <button type="button" class="nav-card" data-tab="createBillView">
@@ -366,7 +366,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
             </svg>
           </div>
-          <span class="text-xs sm:text-sm font-bold leading-tight">Create Bill</span>
+          <span class="text-[11.5px] sm:text-sm font-bold leading-tight">Create Bill</span>
         </button>
 
         <button type="button" class="nav-card" data-tab="dailySalesView">
@@ -375,13 +375,22 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
           </div>
-          <span class="text-xs sm:text-sm font-bold leading-tight">Daily Sales</span>
+          <span class="text-[11.5px] sm:text-sm font-bold leading-tight">Daily Sales</span>
+        </button>
+
+        <button type="button" class="nav-card" data-tab="allBillsView">
+          <div class="icon-wrap">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          </div>
+          <span class="text-[11.5px] sm:text-sm font-bold leading-tight">All Bills</span>
         </button>
       </nav>
 
 
       <!-- =======================================================
-           TAB 1: ADD ITEMS (WITH OPTIONAL BARCODE)
+           TAB 1: ADD ITEMS (WITH OPTIONAL BARCODE & 2.5S SCANNER)
            ======================================================= -->
       <section id="addItemsView" class="space-y-4">
         <div class="bg-white border border-[#e1e8f2] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
@@ -411,11 +420,9 @@
           <!-- Product Form (Barcode Optional) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="sm:col-span-2">
-              <div class="flex items-center justify-between mb-1.5">
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Barcode Number <span class="text-amber-700 font-semibold normal-case">(Optional — khali chhod sakte hain)</span>
-                </label>
-              </div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Barcode Number <span class="text-amber-700 font-semibold normal-case">(Optional — khali chhod sakte hain)</span>
+              </label>
               <input id="itemBarcodeInput" type="text" class="portal-input font-mono font-semibold" placeholder="Scan karein, likhein, ya bina barcode ke liye khali chhodein" />
             </div>
 
@@ -437,11 +444,11 @@
           <p id="addItemMsg" class="text-xs font-semibold text-center min-h-[18px]"></p>
         </div>
 
-        <!-- Searchable Saved Items Directory -->
+        <!-- Searchable Saved Products Catalog -->
         <div class="bg-white border border-[#e1e8f2] rounded-2xl p-5 shadow-xs space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
-              <h3 class="text-sm font-extrabold text-[#0f294a]">Saved Items Directory (<span id="savedItemsCount">0</span>)</h3>
+              <h3 class="text-sm font-extrabold text-[#0f294a]">Saved Products Catalog (<span id="savedItemsCount">0</span>)</h3>
               <p class="text-[11px] text-slate-400">Barcoded aur bina barcode wale sabhi saved products</p>
             </div>
             <div class="w-full sm:w-64">
@@ -467,7 +474,7 @@
 
 
       <!-- =======================================================
-           TAB 2: CREATE BILL (ALL 3 ITEM-ADDING MODES)
+           TAB 2: CREATE BILL (3 MODES + 2.5S SCAN DELAY + TWO-STEP BILLING)
            ======================================================= -->
       <section id="createBillView" class="hidden space-y-4">
         <div class="bg-white border border-[#e1e8f2] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
@@ -483,7 +490,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span>1. Scan Barcode</span>
+              <span>1. Barcode Scan</span>
             </button>
 
             <button type="button" id="modeSavedListBtn" class="bill-mode-btn">
@@ -501,7 +508,7 @@
             </button>
           </div>
 
-          <!-- MODE 1 PANEL: CAMERA SCANNER & BARCODE INPUT -->
+          <!-- MODE 1 PANEL: CAMERA SCANNER (WITH 2.5S COOLDOWN) & BARCODE INPUT -->
           <div id="panelScanMode" class="bg-[#f8fafd] border border-[#e3ebf5] rounded-2xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row gap-2">
               <button type="button" id="scanBillItemBtn" class="btn-navy shrink-0">
@@ -512,20 +519,28 @@
                 <span>Open Camera Scanner</span>
               </button>
               <div class="flex flex-1 gap-2">
-                <input id="billBarcodeInput" type="text" class="portal-input font-mono" placeholder="Ya barcode number type karein..." />
+                <input id="billBarcodeInput" type="text" class="portal-input font-mono" placeholder="Barcode likhein (e.g. 1001, 1002)..." />
                 <button type="button" id="manualAddBillBtn" class="btn-outline px-5 shrink-0">Add</button>
               </div>
             </div>
 
-            <!-- Live Camera Viewfinder -->
-            <div id="billScannerWrap" class="hidden max-w-md mx-auto pt-1">
+            <!-- Live Camera Viewfinder + 2.5-Second Cooldown Indicator -->
+            <div id="billScannerWrap" class="hidden max-w-md mx-auto pt-1 space-y-2">
               <div class="scanner-frame">
                 <div class="laser-line"></div>
                 <div id="billScannerBox"></div>
               </div>
-              <p class="text-center text-xs font-semibold text-emerald-700 mt-2">
-                Continuous Scan Active — Ek ke baad ek barcode camera ke saamne laayein
-              </p>
+
+              <!-- 2.5s Cooldown Status Bar -->
+              <div id="scanCooldownBarWrap" class="bg-white border border-slate-200 rounded-xl p-2.5">
+                <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                  <span id="scanCooldownLabel" class="text-emerald-700">Ready to scan — Barcode camera ke saamne rakhein</span>
+                  <span id="scanCooldownTimerText" class="font-mono text-[#0f294a]">2.5s Delay</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="scanCooldownProgress" class="h-full bg-emerald-600 transition-all duration-75" style="width: 100%"></div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -540,7 +555,7 @@
               </div>
               <div class="flex gap-1.5 shrink-0">
                 <button type="button" id="filterAllSavedBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#0f294a] text-white">All Items</button>
-                <button type="button" id="filterNoBarcodeBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600">No Barcode Only</button>
+                <button type="button" id="filterNoBarcodeBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600">No-Barcode Only</button>
               </div>
             </div>
 
@@ -552,7 +567,7 @@
             <div class="text-xs font-bold text-[#0f294a]">Jo saman database mein nahi hai, uska naam aur rate turant likh kar bill mein jodein:</div>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
               <div class="sm:col-span-6">
-                <input id="customItemNameInput" type="text" class="portal-input" placeholder="Item ka naam (e.g. Khula Kapoor)" />
+                <input id="customItemNameInput" type="text" class="portal-input" placeholder="Item Name (e.g. Khula Kapoor)" />
               </div>
               <div class="sm:col-span-3">
                 <input id="customItemPriceInput" type="number" min="0" step="0.01" class="portal-input" placeholder="Price (₹)" />
@@ -565,10 +580,10 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
               <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none">
                 <input id="alsoSaveCustomCheck" type="checkbox" class="w-4 h-4 rounded accent-[#0f294a]" />
-                <span>Is item ko future ke liye database mein bhi save karein</span>
+                <span>Save to database for future</span>
               </label>
               <button type="button" id="addCustomItemToBillBtn" class="btn-navy !py-2.5 !px-5">
-                + Add Custom Item to Bill
+                + Add to Bill
               </button>
             </div>
           </div>
@@ -591,7 +606,7 @@
             </table>
           </div>
 
-          <!-- Customer Details for Direct WhatsApp & PDF -->
+          <!-- Customer Details for Direct WhatsApp & Receipt -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Customer Name (Optional)</label>
@@ -603,7 +618,7 @@
             </div>
           </div>
 
-          <!-- Total & PDF / WhatsApp Action Buttons -->
+          <!-- Total & Single Primary "Generate Bill" Button -->
           <div class="bg-[#f5f8fd] border border-[#dfe7f3] rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between">
               <div>
@@ -613,23 +628,14 @@
               <span id="billGrandTotal" class="text-3xl font-extrabold text-[#0f294a]">₹0.00</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" id="generatePdfBillBtn" class="btn-navy w-full py-3.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                <span>Generate Bill &amp; Download PDF</span>
-              </button>
+            <button type="button" id="generateBillBtn" class="btn-navy w-full py-3.5 text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Generate Bill</span>
+            </button>
 
-              <button type="button" id="sendWhatsappBillBtn" class="btn-whatsapp w-full py-3.5" disabled>
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                </svg>
-                <span>Send Bill on WhatsApp</span>
-              </button>
-            </div>
-
-            <p id="billActionMsg" class="text-xs font-semibold text-center min-h-[18px]"></p>
+            <p id="billActionMsg" class="text-xs font-semibold text-center min-h-[16px]"></p>
           </div>
         </div>
       </section>
@@ -658,15 +664,60 @@
             <table class="w-full text-left border-collapse min-w-[480px]">
               <thead>
                 <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
-                  <th class="py-3 px-3.5">Bill No</th>
+                  <th class="py-3 px-3.5">Bill ID</th>
                   <th class="py-3 px-3.5">Time</th>
                   <th class="py-3 px-3.5">Customer</th>
                   <th class="py-3 px-3.5">Total</th>
-                  <th class="py-3 px-3.5 text-right">PDF / WhatsApp</th>
+                  <th class="py-3 px-3.5 text-right">Action</th>
                 </tr>
               </thead>
               <tbody id="dailySalesTableBody" class="text-sm divide-y divide-slate-100">
                 <tr><td colspan="5" class="py-8 text-center text-slate-400">Aaj abhi koi bill nahi bana hai.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =======================================================
+           TAB 4: ALL BILLS (COMPLETE SEARCHABLE ARCHIVE)
+           ======================================================= -->
+      <section id="allBillsView" class="hidden space-y-4">
+        <div class="bg-white border border-[#e1e8f2] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0f294a]">All Bills Archive (<span id="allBillsCount">0</span>)</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Purane aur aaj ke sabhi bills dekhein, WhatsApp par share karein ya PDF download karein</p>
+            </div>
+            <button type="button" id="refreshAllBillsBtn" class="btn-outline !py-2 !px-3.5 !text-xs self-start sm:self-center">
+              Refresh
+            </button>
+          </div>
+
+          <!-- Search Filter -->
+          <div class="relative">
+            <input id="allBillsSearchInput" type="text" class="portal-input !pl-10" placeholder="Search by Bill ID (HAB-...), Customer Name, Phone, ya Date (YYYY-MM-DD)..." />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <!-- All Bills Table -->
+          <div class="overflow-x-auto border border-slate-100 rounded-xl">
+            <table class="w-full text-left border-collapse min-w-[540px]">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-100">
+                  <th class="py-3 px-3.5">Bill ID</th>
+                  <th class="py-3 px-3.5">Date &amp; Time</th>
+                  <th class="py-3 px-3.5">Customer</th>
+                  <th class="py-3 px-3.5">Items</th>
+                  <th class="py-3 px-3.5">Total</th>
+                  <th class="py-3 px-3.5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="allBillsTableBody" class="text-sm divide-y divide-slate-100">
+                <tr><td colspan="6" class="py-8 text-center text-slate-400">Koi bill record nahi mila.</td></tr>
               </tbody>
             </table>
           </div>
@@ -678,12 +729,64 @@
 
 
   <!-- =========================================================
-       3. COMPLETE JAVASCRIPT (OPTIONAL BARCODE + 3-MODE BILLING + FIREBASE READY)
+       3. TWO-STEP RECEIPT MODAL (SHARE ON WHATSAPP / DOWNLOAD PDF)
+       ========================================================= -->
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[460px] rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <!-- Modal Header -->
+      <div class="bg-[#0f294a] text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <div>
+            <h3 id="modalTitleText" class="font-extrabold text-sm sm:text-base leading-tight">Bill Generated Successfully</h3>
+            <p class="text-[11px] text-blue-200">Hemant Agarbatti Bhandar • Digital Receipt</p>
+          </div>
+        </div>
+        <button type="button" id="closeReceiptModalX" class="text-white/75 hover:text-white text-xl font-bold px-2">×</button>
+      </div>
+
+      <!-- Scrollable Formatted Receipt Preview -->
+      <div id="receiptPreviewBody" class="p-5 overflow-y-auto space-y-4 text-sm bg-[#fafcff]">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Separate Action Buttons (NO Forced Auto-Download) -->
+      <div class="p-4 bg-white border-t border-slate-200 space-y-2.5">
+        <button type="button" id="modalWhatsappBtn" class="btn-whatsapp w-full py-3.5 text-sm">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Share on WhatsApp</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="modalDownloadPdfBtn" class="btn-outline w-full py-2.5 text-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Download PDF</span>
+          </button>
+
+          <button type="button" id="modalNewBillBtn" class="btn-navy w-full py-2.5 text-xs">
+            New Bill / Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       4. COMPLETE JAVASCRIPT (2.5S SCAN COOLDOWN + TWO-STEP BILL + FIREBASE READY)
        ========================================================= -->
   <script>
     /**
      * =====================================================================
-     * FIREBASE CONFIG (Jab aap Firebase keys denge, yahan paste karenge)
+     * FIREBASE CONFIG (Apni Firebase keys yahan paste karte hi Cloud Live ho jayega)
      * Abhi "YOUR_API_KEY" hone par app Local Demo Mode mein chalegi.
      * =====================================================================
      */
@@ -697,6 +800,7 @@
     };
 
     const ADMIN_EMAIL_DOMAIN = "@hemantagarbatti.in";
+    const SCAN_COOLDOWN_MS = 2500; // 2.5 seconds scan delay
     const isFirebaseReady = FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
 
     let auth = null;
@@ -709,26 +813,64 @@
 
     // Local Storage Keys (Pre-Firebase Demo Storage)
     const KEYS = {
-      USER: "hab_v4_user",
-      PRODUCTS: "hab_v4_products",
-      BILLS: "hab_v4_bills"
+      USER: "hab_final_user",
+      PRODUCTS: "hab_final_products",
+      BILLS: "hab_final_bills"
     };
 
-    // Starter items including BOTH barcoded & non-barcoded items for immediate testing
+    function localDateKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    // Seed realistic agarbatti & dhoop catalog (4 barcoded + 2 non-barcoded) + 2 sample bills
     const STARTER_ITEMS = [
       { id: "1001", barcode: "1001", hasBarcode: true, name: "Mogra Premium Agarbatti 100g", price: 50 },
       { id: "1002", barcode: "1002", hasBarcode: true, name: "Chandan Dhoop Cones", price: 40 },
       { id: "1003", barcode: "1003", hasBarcode: true, name: "Kesar Guggal Sambrani Cup", price: 85 },
       { id: "1004", barcode: "1004", hasBarcode: true, name: "Rose Flora Incense Sticks", price: 60 },
       { id: "NOBC-101", barcode: "", hasBarcode: false, name: "Khula Loban 100g", price: 35 },
-      { id: "NOBC-102", barcode: "", hasBarcode: false, name: "Kapoor (Camphor) Packet", price: 20 },
-      { id: "NOBC-103", barcode: "", hasBarcode: false, name: "Ghee Batti Pack", price: 25 }
+      { id: "NOBC-102", barcode: "", hasBarcode: false, name: "Kapoor (Camphor) Packet", price: 20 }
     ];
 
     if (!isFirebaseReady && !localStorage.getItem(KEYS.PRODUCTS)) {
       const initMap = {};
       STARTER_ITEMS.forEach(item => { initMap[item.id] = item; });
       localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(initMap));
+    }
+
+    if (!isFirebaseReady && !localStorage.getItem(KEYS.BILLS)) {
+      const today = localDateKey();
+      const yesterdayDate = new Date(Date.now() - 86400000);
+      const yesterday = localDateKey(yesterdayDate);
+      const sampleBills = [
+        {
+          billId: "HAB-104821",
+          customerName: "Rajesh Sharma",
+          customerPhone: "9826012345",
+          items: [
+            { name: "Mogra Premium Agarbatti 100g", price: 50, qty: 2 },
+            { name: "Khula Loban 100g", price: 35, qty: 1 }
+          ],
+          total: 135,
+          dateKey: today,
+          timeStr: "11:20 AM",
+          dateTimeStr: `${today}, 11:20 AM`
+        },
+        {
+          billId: "HAB-104790",
+          customerName: "Walk-in Customer",
+          customerPhone: "",
+          items: [
+            { name: "Kesar Guggal Sambrani Cup", price: 85, qty: 2 },
+            { name: "Kapoor (Camphor) Packet", price: 20, qty: 3 }
+          ],
+          total: 230,
+          dateKey: yesterday,
+          timeStr: "06:45 PM",
+          dateTimeStr: `${yesterday}, 06:45 PM`
+        }
+      ];
+      localStorage.setItem(KEYS.BILLS, JSON.stringify(sampleBills));
     }
 
     // Unified Database Layer (Auto-switches between LocalStorage and Cloud Firestore)
@@ -790,25 +932,24 @@
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       },
-      async getTodayBills(dateKey) {
+      async getAllBills() {
         if (!isFirebaseReady) {
-          const list = JSON.parse(localStorage.getItem(KEYS.BILLS) || "[]");
-          return list.filter(b => b.dateKey === dateKey);
+          return JSON.parse(localStorage.getItem(KEYS.BILLS) || "[]");
         }
-        const snap = await db.collection("bills").where("dateKey", "==", dateKey).get();
+        const snap = await db.collection("bills").get();
         return snap.docs.map(d => d.data()).sort((a, b) => (b.billId || "").localeCompare(a.billId || ""));
       }
     };
 
     const $ = id => document.getElementById(id);
     let allProductsCache = [];
+    let allBillsCache = [];
     let billCart = [];
-    let lastGeneratedBill = null;
-    let todayBillsCache = [];
+    let activeReceiptBill = null;
     let addItemScanner = null;
     let billScanner = null;
-    let lastScanCode = "";
-    let lastScanTime = 0;
+    let scanBlockedUntil = 0;
+    let cooldownInterval = null;
     let savedFilterMode = "all"; // 'all' | 'nobarcode'
 
     function playBeep() {
@@ -818,11 +959,11 @@
         const gain = ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(980, ctx.currentTime);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.setValueAtTime(0.16, ctx.currentTime);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.11);
+        osc.stop(ctx.currentTime + 0.12);
       } catch (e) {}
     }
 
@@ -832,7 +973,7 @@
       div.className = "toast-item";
       div.textContent = text;
       box.appendChild(div);
-      setTimeout(() => div.remove(), 2600);
+      setTimeout(() => div.remove(), 2500);
     }
 
     function formatMoney(n) {
@@ -845,21 +986,17 @@
       }[c]));
     }
 
-    function localDateKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
     function toAdminEmail(raw) {
       const val = raw.trim().toLowerCase();
       return val.includes("@") ? val : val + ADMIN_EMAIL_DOMAIN;
     }
 
     if (isFirebaseReady) {
-      $("loginStatusBadge").textContent = "Firebase Cloud Connected";
+      $("loginStatusBadge").textContent = "Firebase Live";
       $("loginStatusBadge").className = "text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200";
-      $("headerSubStatus").textContent = "Firebase Cloud Connected • Live Sync";
+      $("headerSubStatus").textContent = "Firebase Live • Cloud Sync Active";
       $("headerSubStatus").className = "text-[11px] font-semibold text-emerald-700";
+      $("quickDemoBtn").classList.add("hidden");
     }
 
     /**
@@ -871,7 +1008,7 @@
       $("loginScreen").classList.add("hidden");
       $("appScreen").classList.remove("hidden");
       await refreshProductsCache();
-      await loadDailySales();
+      await refreshAllBillsData();
     }
 
     function closeApp() {
@@ -915,7 +1052,7 @@
           await openApp();
           showToast("Login Successful!");
         } else {
-          $("loginErrorMsg").textContent = "Galat ID ya Password. 'Demo Admin Login' button dabayein.";
+          $("loginErrorMsg").textContent = "Galat ID ya Password. 'Fill Demo Admin' button dabayein.";
         }
         return;
       }
@@ -941,7 +1078,7 @@
 
     /**
      * =====================================================================
-     * 3-TAB SWITCHER (ADD ITEMS / CREATE BILL / DAILY SALES)
+     * 4-TAB SWITCHER (ADD ITEMS / CREATE BILL / DAILY SALES / ALL BILLS)
      * =====================================================================
      */
     document.querySelectorAll(".nav-card").forEach(btn => {
@@ -949,7 +1086,7 @@
         await stopAllCameras();
         const target = btn.dataset.tab;
         document.querySelectorAll(".nav-card").forEach(c => c.classList.toggle("active", c === btn));
-        ["addItemsView", "createBillView", "dailySalesView"].forEach(id => {
+        ["addItemsView", "createBillView", "dailySalesView", "allBillsView"].forEach(id => {
           $(id).classList.toggle("hidden", id !== target);
         });
         if (target === "addItemsView") await refreshProductsCache();
@@ -957,16 +1094,54 @@
           await refreshProductsCache();
           renderBillSavedList();
         }
-        if (target === "dailySalesView") await loadDailySales();
+        if (target === "dailySalesView" || target === "allBillsView") {
+          await refreshAllBillsData();
+        }
       });
     });
 
     /**
      * =====================================================================
-     * CAMERA BARCODE SCANNERS
+     * CAMERA BARCODE SCANNERS WITH 2.5-SECOND COOLDOWN
      * =====================================================================
      */
+    function startScanCooldown() {
+      scanBlockedUntil = Date.now() + SCAN_COOLDOWN_MS;
+      if (cooldownInterval) clearInterval(cooldownInterval);
+
+      const label = $("scanCooldownLabel");
+      const timerText = $("scanCooldownTimerText");
+      const bar = $("scanCooldownProgress");
+
+      cooldownInterval = setInterval(() => {
+        const remaining = scanBlockedUntil - Date.now();
+        if (remaining <= 0) {
+          clearInterval(cooldownInterval);
+          cooldownInterval = null;
+          label.textContent = "Ready to scan — Barcode camera ke saamne rakhein";
+          label.className = "text-emerald-700";
+          timerText.textContent = "READY";
+          bar.style.width = "100%";
+          bar.className = "h-full bg-emerald-600 transition-all duration-75";
+        } else {
+          const secs = (remaining / 1000).toFixed(1);
+          const pct = Math.max(0, Math.min(100, ((SCAN_COOLDOWN_MS - remaining) / SCAN_COOLDOWN_MS) * 100));
+          label.textContent = `Scanned! Next scan ready in ${secs}s...`;
+          label.className = "text-amber-700";
+          timerText.textContent = `${secs}s`;
+          bar.style.width = `${pct}%`;
+          bar.className = "h-full bg-amber-500 transition-all duration-75";
+        }
+      }, 60);
+    }
+
     async function stopAllCameras() {
+      if (cooldownInterval) {
+        clearInterval(cooldownInterval);
+        cooldownInterval = null;
+      }
+      scanBlockedUntil = 0;
+
       if (addItemScanner) {
         await addItemScanner.stop().catch(() => {});
         addItemScanner = null;
@@ -995,8 +1170,10 @@
       try {
         await scanner.start(
           { facingMode: "environment" },
-          { fps: 12, qrbox: { width: 250, height: 120 } },
+          { fps: 10, qrbox: { width: 250, height: 120 } },
           async code => {
+            if (Date.now() < scanBlockedUntil) return;
+            scanBlockedUntil = Date.now() + SCAN_COOLDOWN_MS;
             playBeep();
             $("itemBarcodeInput").value = code;
             await stopAllCameras();
@@ -1025,12 +1202,11 @@
       try {
         await scanner.start(
           { facingMode: "environment" },
-          { fps: 12, qrbox: { width: 250, height: 120 } },
+          { fps: 10, qrbox: { width: 250, height: 120 } },
           async code => {
-            const now = Date.now();
-            if (code === lastScanCode && now - lastScanTime < 1500) return;
-            lastScanCode = code;
-            lastScanTime = now;
+            // Enforce strict 2.5-second cooldown between ANY scans
+            if (Date.now() < scanBlockedUntil) return;
+            startScanCooldown();
             playBeep();
             await addProductToBillByBarcode(code);
           },
@@ -1148,7 +1324,7 @@
       const prod = await StoreDB.findProductByBarcode(code);
       if (!prod) {
         $("billActionMsg").className = "text-xs font-semibold text-center text-red-600";
-        $("billActionMsg").textContent = `Barcode "${code}" database mein nahi mila. '3. Quick Type Item' se turant bill mein dal sakte hain.`;
+        $("billActionMsg").textContent = `Barcode "${code}" database mein nahi mila. '3. Quick Type Item' se turant dal sakte hain.`;
         showToast("Barcode not found!");
         return;
       }
@@ -1320,14 +1496,19 @@
       renderBillCart();
     }
 
-    // --- Generate PDF & WhatsApp Share ---
-    $("generatePdfBillBtn").addEventListener("click", async () => {
+    /**
+     * =====================================================================
+     * TWO-STEP GENERATE BILL -> RECEIPT MODAL (NO AUTO-DOWNLOAD)
+     * =====================================================================
+     */
+    $("generateBillBtn").addEventListener("click", async () => {
       if (!billCart.length) {
         $("billActionMsg").className = "text-xs font-semibold text-center text-red-600";
         $("billActionMsg").textContent = "Bill banane ke liye pehle kam se kam 1 item add karein.";
         return;
       }
 
+      await stopAllCameras();
       const now = new Date();
       const total = billCart.reduce((s, p) => s + p.price * p.qty, 0);
       const bill = {
@@ -1336,32 +1517,102 @@
         customerPhone: $("custWhatsappInput").value.replace(/\D/g, ""),
         items: billCart.map(p => ({ ...p })),
         total,
-        dateKey: localDateKey(),
+        dateKey: localDateKey(now),
         timeStr: now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
         dateTimeStr: now.toLocaleString("en-IN")
       };
 
       await StoreDB.saveBill(bill);
-      lastGeneratedBill = bill;
-      generateAndDownloadPDF(bill);
 
-      $("sendWhatsappBillBtn").disabled = false;
-      $("billActionMsg").className = "text-xs font-semibold text-center text-emerald-700";
-      $("billActionMsg").textContent = `Bill ${bill.billId} save ho gaya aur PDF download ho gayi! Ab WhatsApp par bhej sakte hain.`;
-
+      // Clear active cart & inputs
       billCart = [];
       $("custNameInput").value = "";
       $("custWhatsappInput").value = "";
+      $("billActionMsg").textContent = "";
       renderBillCart();
-      await loadDailySales();
-      showToast("Bill Generated & PDF Downloaded!");
+      await refreshAllBillsData();
+
+      // Open Receipt Modal (User chooses WhatsApp Share OR PDF Download)
+      openReceiptModal(bill, "Bill Generated Successfully");
     });
 
-    $("sendWhatsappBillBtn").addEventListener("click", () => {
-      if (lastGeneratedBill) openWhatsAppWithBill(lastGeneratedBill);
+    function openReceiptModal(bill, headingText = "Bill Receipt") {
+      activeReceiptBill = bill;
+      $("modalTitleText").textContent = headingText;
+
+      const itemsRows = (bill.items || []).map(p => `
+        <div class="flex items-start justify-between gap-3 py-2 border-b border-dashed border-slate-200 last:border-none">
+          <div>
+            <div class="font-bold text-slate-800">${escapeHtml(p.name)}</div>
+            <div class="text-xs text-slate-500">${p.qty} × ₹${Number(p.price).toFixed(2)}</div>
+          </div>
+          <div class="font-extrabold text-[#0f294a]">₹${(p.qty * p.price).toFixed(2)}</div>
+        </div>
+      `).join("");
+
+      $("receiptPreviewBody").innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Bill Number</div>
+              <div class="font-mono font-extrabold text-[#0f294a] text-base">${escapeHtml(bill.billId)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Date &amp; Time</div>
+              <div class="text-xs font-semibold text-slate-600">${escapeHtml(bill.dateTimeStr || bill.dateKey)}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs bg-slate-50 px-3 py-2 rounded-lg">
+            <span class="text-slate-500">Customer: <strong class="text-slate-800">${escapeHtml(bill.customerName || "Walk-in Customer")}</strong></span>
+            ${bill.customerPhone ? `<span class="font-mono font-bold text-[#0f294a]">+91 ${escapeHtml(bill.customerPhone)}</span>` : ""}
+          </div>
+
+          <div>${itemsRows}</div>
+
+          <div class="pt-2.5 border-t-2 border-slate-200 flex items-center justify-between">
+            <span class="font-extrabold text-slate-700">Grand Total</span>
+            <span class="text-2xl font-extrabold text-[#0f294a]">${formatMoney(bill.total)}</span>
+          </div>
+        </div>
+        <p class="text-[11px] text-center text-slate-400">
+          Direct WhatsApp par itemized bill bhejne ke liye green button dabayein, ya zaroorat ho toh PDF download karein.
+        </p>
+      `;
+
+      $("receiptModal").classList.remove("hidden");
+    }
+
+    function closeReceiptModal() {
+      $("receiptModal").classList.add("hidden");
+      activeReceiptBill = null;
+    }
+
+    $("closeReceiptModalX").addEventListener("click", closeReceiptModal);
+    $("modalNewBillBtn").addEventListener("click", closeReceiptModal);
+
+    $("modalWhatsappBtn").addEventListener("click", () => {
+      if (activeReceiptBill) shareBillOnWhatsApp(activeReceiptBill);
     });
 
-    function generateAndDownloadPDF(bill) {
+    $("modalDownloadPdfBtn").addEventListener("click", () => {
+      if (activeReceiptBill) {
+        downloadBillAsPDF(activeReceiptBill);
+        showToast("PDF Downloaded!");
+      }
+    });
+
+    function shareBillOnWhatsApp(bill) {
+      const itemsText = (bill.items || [])
+        .map(p => `• ${p.name} (${p.qty} × ₹${Number(p.price).toFixed(2)}) = ₹${(p.qty * p.price).toFixed(2)}`)
+        .join("\n");
+
+      const msg = `*Hemant Agarbatti Bhandar*\nBill No: *${bill.billId}*\nDate: ${bill.dateTimeStr || bill.dateKey}\nCustomer: ${bill.customerName || "Walk-in Customer"}\n\n${itemsText}\n\n*Grand Total: ${formatMoney(bill.total)}*\nThank you for shopping with us!`;
+      const phone = bill.customerPhone && bill.customerPhone.length === 10 ? `91${bill.customerPhone}` : "";
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function downloadBillAsPDF(bill) {
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF();
 
@@ -1378,7 +1629,7 @@
       pdf.setTextColor(25, 35, 55);
       pdf.setFontSize(11);
       pdf.text(`Bill No: ${bill.billId}`, 15, 42);
-      pdf.text(`Date: ${bill.dateTimeStr || new Date().toLocaleString("en-IN")}`, 15, 49);
+      pdf.text(`Date: ${bill.dateTimeStr || bill.dateKey}`, 15, 49);
       pdf.text(`Customer: ${bill.customerName || "Walk-in Customer"}`, 125, 42);
       if (bill.customerPhone) pdf.text(`Mobile: +91 ${bill.customerPhone}`, 125, 49);
 
@@ -1393,7 +1644,7 @@
       pdf.text("Amount", 168, y);
       y += 9;
 
-      bill.items.forEach(p => {
+      (bill.items || []).forEach(p => {
         const lines = pdf.splitTextToSize(p.name, 90);
         pdf.text(lines, 18, y);
         pdf.text(`Rs. ${Number(p.price).toFixed(2)}`, 115, y);
@@ -1417,53 +1668,83 @@
       pdf.save(`${bill.billId}.pdf`);
     }
 
-    function openWhatsAppWithBill(bill) {
-      const itemsText = bill.items
-        .map(p => `• ${p.name} (${p.qty} × ₹${p.price}) = ₹${(p.qty * p.price).toFixed(2)}`)
-        .join("\n");
-
-      const msg = `*Hemant Agarbatti Bhandar*\nBill No: *${bill.billId}*\nCustomer: ${bill.customerName || "Walk-in"}\n\n${itemsText}\n\n*Total Amount: ${formatMoney(bill.total)}*\n_(PDF bill download ho chuka hai, kripya chat mein attach karein)_`;
-      const phone = bill.customerPhone && bill.customerPhone.length === 10 ? `91${bill.customerPhone}` : "";
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
     /**
      * =====================================================================
-     * TAB 3: DAILY SALES
+     * TAB 3 & TAB 4: DAILY SALES + ALL BILLS ARCHIVE
      * =====================================================================
      */
-    $("refreshDailySalesBtn").addEventListener("click", loadDailySales);
+    $("refreshDailySalesBtn").addEventListener("click", refreshAllBillsData);
+    $("refreshAllBillsBtn").addEventListener("click", refreshAllBillsData);
+    $("allBillsSearchInput").addEventListener("input", renderAllBillsTable);
 
-    async function loadDailySales() {
-      const bills = await StoreDB.getTodayBills(localDateKey());
-      todayBillsCache = bills;
-      const total = bills.reduce((sum, b) => sum + Number(b.total || 0), 0);
+    async function refreshAllBillsData() {
+      allBillsCache = await StoreDB.getAllBills();
+      renderDailySalesSection();
+      renderAllBillsTable();
+    }
+
+    function renderDailySalesSection() {
+      const todayKey = localDateKey();
+      const todayBills = allBillsCache.filter(b => b.dateKey === todayKey);
+      const total = todayBills.reduce((sum, b) => sum + Number(b.total || 0), 0);
 
       $("dailySalesTotalAmount").textContent = formatMoney(total);
-      $("dailySalesBillCount").textContent = `${bills.length} bill(s) generated today`;
+      $("dailySalesBillCount").textContent = `${todayBills.length} bill(s) generated today`;
 
-      $("dailySalesTableBody").innerHTML = bills.length
-        ? bills.map((b, idx) => `
+      $("dailySalesTableBody").innerHTML = todayBills.length
+        ? todayBills.map(b => `
           <tr>
             <td class="py-3 px-3.5 font-mono text-xs font-bold text-[#0f294a]">${escapeHtml(b.billId)}</td>
             <td class="py-3 px-3.5 text-xs text-slate-500">${escapeHtml(b.timeStr || "--")}</td>
             <td class="py-3 px-3.5 text-slate-700">${escapeHtml(b.customerName || "Walk-in")}</td>
             <td class="py-3 px-3.5 font-bold text-slate-900">${formatMoney(b.total)}</td>
-            <td class="py-3 px-3.5 text-right space-x-2">
-              <button type="button" onclick="redownloadBill(${idx})" class="text-xs font-bold text-[#1d4f91] hover:underline">PDF</button>
-              <button type="button" onclick="reshareBill(${idx})" class="text-xs font-bold text-emerald-700 hover:underline">WhatsApp</button>
+            <td class="py-3 px-3.5 text-right">
+              <button type="button" onclick="viewBillById('${escapeHtml(b.billId)}')" class="btn-outline !py-1.5 !px-3 !text-xs">
+                View / Share
+              </button>
             </td>
           </tr>
         `).join("")
         : `<tr><td colspan="5" class="py-8 text-center text-slate-400">Aaj abhi koi bill nahi bana hai.</td></tr>`;
     }
 
-    function redownloadBill(idx) {
-      if (todayBillsCache[idx]) generateAndDownloadPDF(todayBillsCache[idx]);
+    function renderAllBillsTable() {
+      const q = ($("allBillsSearchInput").value || "").trim().toLowerCase();
+      const filtered = allBillsCache.filter(b =>
+        (b.billId || "").toLowerCase().includes(q) ||
+        (b.customerName || "").toLowerCase().includes(q) ||
+        (b.customerPhone || "").toLowerCase().includes(q) ||
+        (b.dateKey || "").toLowerCase().includes(q)
+      );
+
+      $("allBillsCount").textContent = allBillsCache.length;
+      $("allBillsTableBody").innerHTML = filtered.length
+        ? filtered.map(b => {
+          const itemCount = (b.items || []).reduce((s, x) => s + Number(x.qty || 1), 0);
+          return `
+            <tr>
+              <td class="py-3 px-3.5 font-mono text-xs font-bold text-[#0f294a]">${escapeHtml(b.billId)}</td>
+              <td class="py-3 px-3.5 text-xs text-slate-500">${escapeHtml(b.dateTimeStr || b.dateKey)}</td>
+              <td class="py-3 px-3.5">
+                <div class="font-semibold text-slate-800">${escapeHtml(b.customerName || "Walk-in")}</div>
+                ${b.customerPhone ? `<div class="text-[11px] font-mono text-slate-400">${escapeHtml(b.customerPhone)}</div>` : ""}
+              </td>
+              <td class="py-3 px-3.5 text-xs font-semibold text-slate-600">${itemCount} items</td>
+              <td class="py-3 px-3.5 font-extrabold text-slate-900">${formatMoney(b.total)}</td>
+              <td class="py-3 px-3.5 text-right">
+                <button type="button" onclick="viewBillById('${escapeHtml(b.billId)}')" class="btn-outline !py-1.5 !px-3 !text-xs">
+                  View / Share
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("")
+        : `<tr><td colspan="6" class="py-8 text-center text-slate-400">Koi bill record nahi mila.</td></tr>`;
     }
 
-    function reshareBill(idx) {
-      if (todayBillsCache[idx]) openWhatsAppWithBill(todayBillsCache[idx]);
+    function viewBillById(billId) {
+      const found = allBillsCache.find(b => b.billId === billId);
+      if (found) openReceiptModal(found, `Bill Details • ${found.billId}`);
     }
   </script>
 </body>
